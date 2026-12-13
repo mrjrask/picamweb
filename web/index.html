@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Pi Camera · Live view</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="logo" aria-hidden="true">◉</span><div><p class="eyebrow">RASPBERRY PI</p><h1>Camera</h1></div></div>
+      <div id="status" class="status" role="status"><span class="dot"></span><span id="status-text">Connecting</span></div>
+    </header>
+    <section class="viewer" aria-label="Live camera feed">
+      <div id="stage" class="stage">
+        <img id="video" alt="Live video from the Raspberry Pi camera">
+        <div id="placeholder" class="placeholder"><span aria-hidden="true">◉</span><p id="message">Connecting to your camera…</p></div>
+        <span id="demo" class="demo" hidden>DEMO FEED</span>
+      </div>
+      <div class="toolbar">
+        <div><span class="feed-dot" aria-hidden="true"></span><span>Live view</span></div>
+        <span class="format">MJPEG</span>
+      </div>
+    </section>
+    <section class="controls" aria-label="Video controls">
+      <div class="control-copy"><h2>Orientation</h2><p>Set the view to match your camera.</p></div>
+      <div class="rotation-controls">
+        <button id="left" type="button" aria-label="Rotate video left 90 degrees"><span aria-hidden="true">↶</span></button>
+        <output id="angle" aria-live="polite">0°</output>
+        <button id="right" type="button" aria-label="Rotate video right 90 degrees"><span aria-hidden="true">↷</span></button>
+        <button id="reset" class="reset" type="button">Reset</button>
+      </div>
+    </section>
+    <footer><span>A little window into your world.</span><span>Rotation is saved in this browser.</span></footer>
+    <noscript><p>Enable JavaScript to view the camera and use the rotation controls.</p></noscript>
+  </main>
+</body>
+</html>

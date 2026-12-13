@@ -1,0 +1,30 @@
+[Unit]
+Description=Raspberry Pi live camera webpage
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=picam-stream
+Group=picam-stream
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/run/picam-stream
+EnvironmentFile=-/etc/default/picam-stream
+WorkingDirectory=/opt/pi-camera-stream
+ExecStart=/usr/bin/python3 /opt/pi-camera-stream/camera_server.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+RuntimeDirectory=picam-stream
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

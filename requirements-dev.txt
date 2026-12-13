@@ -1,0 +1,2 @@
+# Only for browser tests; the installed camera service uses OS packages.
+playwright==1.58.0
